@@ -1,0 +1,28 @@
+{% extends 'app/base/base.html' %}
+{% load static %}
+
+{% block title %}Edit {{ product.name }}{% endblock %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 600px;">
+    <h3 class="text-center mb-4">✏️ Edit Product</h3>
+
+    <form method="post" enctype="multipart/form-data" class="border p-4 rounded shadow-sm bg-light">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="d-flex justify-content-between mt-3">
+            <a href="{% url 'app:index' %}" class="btn btn-outline-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+    </form>
+
+    {% if user.is_superuser %}
+    <form action="{% url 'app:delete_product' product.id %}" method="post" class="text-center mt-4">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger btn-sm px-4">
+            Delete Product
+        </button>
+    </form>
+    {% endif %}
+</div>
+{% endblock %}
